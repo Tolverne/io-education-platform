@@ -6,6 +6,7 @@ import "./App.css";
 import StudentWorkbook from "./components/StudentWorkbook";
 import ReadOnlyGridspaceCanvas from "./components/ReadOnlyGridspaceCanvas";
 import ioLogo from "./assets/io-logo.png";
+import LandingPage from "./components/LandingPage";
 
 type Mode = "landing" | "teacher" | "student";
 
@@ -774,7 +775,7 @@ function TeacherDashboard({ signOut, user }: TeacherDashboardProps) {
     );
 }
 
-export default function App() {
+function ProductApp() {
     const [mode, setMode] = useState<Mode>("landing");
     const [studentActive, setStudentActive] = useState(false);
 
@@ -821,4 +822,15 @@ export default function App() {
     }
 
     return null;
+}
+
+
+export default function App() {
+    const path = window.location.pathname.replace(/\/+$/, "") || "/";
+
+    if (path === "/app" || path.startsWith("/app/")) {
+        return <ProductApp />;
+    }
+
+    return <LandingPage />;
 }
